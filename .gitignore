@@ -15,3 +15,8 @@ dist-ssr
 
 # Local PDF & cover backups (hosted externally on Cloudflare R2)
 local_books/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
