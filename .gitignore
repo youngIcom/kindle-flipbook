@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Editor & OS artifacts
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local PDF & cover backups (hosted externally on Cloudflare R2)
+local_books/

@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --app-bg: #FAFAFA;
+  --app-text: #1A1A1A;
+  --surface-bg: #FFFFFF;
+  --surface-muted: #F1F1EF;
+  --border-color: rgba(26, 26, 26, 0.10);
+  --muted-text: rgba(26, 26, 26, 0.65);
+  --progress-track: rgba(26, 26, 26, 0.12);
+  --progress-fill: #2A2A2A;
+  --pdf-canvas-filter: none;
+  --paper-placeholder-bg: #FFFFFF;
+}
+
+[data-theme="sepia"] {
+  --app-bg: #F4ECD8;
+  --app-text: #3B2F2F;
+  --surface-bg: #FAF4E4;
+  --surface-muted: #EAE0C8;
+  --border-color: rgba(59, 47, 47, 0.14);
+  --muted-text: rgba(59, 47, 47, 0.70);
+  --progress-track: rgba(59, 47, 47, 0.16);
+  --progress-fill: #6B4F3B;
+  --pdf-canvas-filter: sepia(0.32) contrast(0.95) brightness(0.97);
+  --paper-placeholder-bg: #F3EAD6;
+}
+
+[data-theme="dark"] {
+  --app-bg: #121212;
+  --app-text: #E5E5E5;
+  --surface-bg: #1C1C1C;
+  --surface-muted: #262626;
+  --border-color: rgba(229, 229, 229, 0.12);
+  --muted-text: rgba(229, 229, 229, 0.65);
+  --progress-track: rgba(229, 229, 229, 0.16);
+  --progress-fill: #D4D4D4;
+  --pdf-canvas-filter: invert(0.88) hue-rotate(180deg);
+  --paper-placeholder-bg: #1F1F1F;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-book-serif {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+}
+
+/* Fix page-flip's upstream .sft__wrapper typo so the wrapper fills .stf__parent cleanly */
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Apply Kindle theme filters strictly to the PDF canvas wrapper, never UI chrome */
+.pdf-canvas-wrapper {
+  filter: var(--pdf-canvas-filter, none);
+  transition: filter 200ms ease;
+}
+
