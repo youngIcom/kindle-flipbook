@@ -44,10 +44,16 @@ export function usePdfDocument(pdfUrl: string): UsePdfDocumentResult {
     setPdfDoc(null);
     setNumPages(0);
 
+    const pdfjsBaseUrl = `${window.location.origin}/pdfjs`;
     const loadingTask = pdfjsLib.getDocument({
       url: pdfUrl,
       disableAutoFetch: true,
       disableStream: false,
+      wasmUrl: `${pdfjsBaseUrl}/wasm/`,
+      cMapUrl: `${pdfjsBaseUrl}/cmaps/`,
+      cMapPacked: true,
+      standardFontDataUrl: `${pdfjsBaseUrl}/standard_fonts/`,
+      iccUrl: `${pdfjsBaseUrl}/iccs/`,
     });
 
     async function loadDocument() {
