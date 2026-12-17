@@ -38,5 +38,13 @@
     "coverUrl": "https://pub-a55540471b564f479808b2665ae96f4e.r2.dev/covers/bandung-menjelang-pagi.jpg",
     "pdfUrl": "https://pub-a55540471b564f479808b2665ae96f4e.r2.dev/books/bandung-menjelang-pagi.pdf",
     "description": "Potret sudut-sudut malam Kota Bandung yang menyimpan kenangan, kehilangan, dan harapan menjelang terbitnya pagi."
+  },
+  {
+    "id": "hujan",
+    "title": "Hujan",
+    "author": "Tere Liye",
+    "coverUrl": "https://pub-a55540471b564f479808b2665ae96f4e.r2.dev/covers/hujan.jpg",
+    "pdfUrl": "https://pub-a55540471b564f479808b2665ae96f4e.r2.dev/books/hujan.pdf",
+    "description": "Kisah Lail dan Esok tentang persahabatan, perpisahan, dan keberanian menghadapi ingatan di tengah dunia masa depan."
   }
 ]
