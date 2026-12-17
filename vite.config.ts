@@ -16,21 +16,99 @@ const MIME_TYPES: Record<string, string> = {
   '.pfb': 'application/octet-stream',
   '.bcmap': 'application/octet-stream',
   '.icc': 'application/vnd.iccprofile',
+  '.pdf': 'application/pdf',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
 };
 
+function serveLocalBookAsset(
+  reqUrlPath: string,
+  method: string,
+  rangeHeader: string | undefined,
+  localBooksRoot: string,
+  res: import('node:http').ServerResponse,
+): boolean {
+  const relPath = decodeURIComponent(reqUrlPath.slice('/r2/'.length));
+  if (
+    !relPath ||
+    relPath.includes('..') ||
+    (!relPath.startsWith('books/') && !relPath.startsWith('covers/'))
+  ) {
+    return false;
+  }
+
+  const resolvedPath = path.resolve(localBooksRoot, relPath);
+  if (
+    !resolvedPath.startsWith(localBooksRoot + path.sep) ||
+    !fs.existsSync(resolvedPath) ||
+    !fs.statSync(resolvedPath).isFile()
+  ) {
+    return false;
+  }
+
+  const size = fs.statSync(resolvedPath).size;
+  const ext = path.extname(resolvedPath).toLowerCase();
+  res.setHeader('Content-Type', MIME_TYPES[ext] ?? 'application/octet-stream');
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Cache-Control', 'public, max-age=3600, no-transform');
+
+  if (method === 'HEAD') {
+    res.statusCode = 200;
+    res.setHeader('Content-Length', String(size));
+    res.end();
+    return true;
+  }
+
+  if (rangeHeader && rangeHeader.startsWith('bytes=')) {
+    const match = /^bytes=(\d+)-(\d*)$/.exec(rangeHeader.trim());
+    if (match) {
+      const start = Number(match[1]);
+      const end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+      if (start >= 0 && start < size && end >= start) {
+        res.statusCode = 206;
+        res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+        res.setHeader('Content-Length', String(end - start + 1));
+        fs.createReadStream(resolvedPath, { start, end }).pipe(res);
+        return true;
+      }
+    }
+  }
+
+  res.statusCode = 200;
+  res.setHeader('Content-Length', String(size));
+  fs.createReadStream(resolvedPath).pipe(res);
+  return true;
+}
+
 /**
- * Serves pdfjs-dist runtime assets (WASM decoders, CMaps, fonts, ICC profiles) in dev
- * and copies them into dist/pdfjs/ during production builds.
+ * Serves pdfjs-dist runtime assets and local_books /r2/* streams in dev,
+ * and copies pdfjs-dist runtime assets into dist/ during production builds.
  */
 function pdfjsAssetsPlugin(): Plugin {
   const rootDir = path.dirname(fileURLToPath(import.meta.url));
   const pdfjsRoot = path.resolve(rootDir, 'node_modules/pdfjs-dist');
+  const localBooksRoot = path.resolve(rootDir, 'local_books');
 
   return {
     name: 'pdfjs-runtime-assets',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url?.split('?')[0] ?? '';
+
+        if (rawUrl.startsWith('/r2/')) {
+          const handled = serveLocalBookAsset(
+            rawUrl,
+            req.method ?? 'GET',
+            req.headers.range,
+            localBooksRoot,
+            res,
+          );
+          if (handled) return;
+        }
+
         if (!rawUrl.startsWith('/pdfjs/')) {
           next();
           return;
