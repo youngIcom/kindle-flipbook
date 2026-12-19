@@ -54,5 +54,13 @@
     "coverUrl": "/r2/covers/antologi-rasa.jpg",
     "pdfUrl": "/r2/books/antologi-rasa.pdf",
     "description": "Kisah persahabatan Keara, Harris, Ruly, dan Denise yang terjebak dalam rumitnya perasaan cinta tak terbalas."
+  },
+  {
+    "id": "sapiens",
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "coverUrl": "/r2/covers/sapiens.jpg",
+    "pdfUrl": "/r2/books/sapiens.pdf",
+    "description": "Penelusuran sejarah umat manusia dari revolusi kognitif, agrikultur, hingga sains yang membentuk peradaban modern."
   }
 ]
