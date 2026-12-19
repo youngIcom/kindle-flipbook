@@ -7,6 +7,7 @@ export interface BookItem {
   coverUrl: string;
   pdfUrl: string;
   description: string;
+  category?: string;
 }
 
 export interface BookmarkItem {

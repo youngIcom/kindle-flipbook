@@ -12,6 +12,19 @@
   --progress-fill: #2A2A2A;
   --pdf-canvas-filter: none;
   --paper-placeholder-bg: #FFFFFF;
+  --library-wall-bg: #F5F0E6;
+  --library-lamp-glow: rgba(214, 162, 84, 0.18);
+  --cabinet-frame: #8B5E34;
+  --cabinet-molding: linear-gradient(180deg, #9E6D3F 0%, #7A502A 100%);
+  --cabinet-back: #EAE1D0;
+  --cabinet-label-bg: #E1D5C0;
+  --wood-plank-top: linear-gradient(180deg, #CFA273 0%, #B58352 100%);
+  --wood-plank-front: linear-gradient(180deg, #9E6B3B 0%, #82542B 72%, #653E1D 100%);
+  --plaque-bg: linear-gradient(135deg, #FFFDF7 0%, #EFE3CC 100%);
+  --plaque-border: #C49A5B;
+  --plaque-text: #3B2818;
+  --plaque-accent: #8C5E28;
+  --ribbon-bg: #9F2B2B;
 }
 
 [data-theme="sepia"] {
@@ -25,6 +38,19 @@
   --progress-fill: #6B4F3B;
   --pdf-canvas-filter: sepia(0.32) contrast(0.95) brightness(0.97);
   --paper-placeholder-bg: #F3EAD6;
+  --library-wall-bg: #EFE4CC;
+  --library-lamp-glow: rgba(196, 138, 58, 0.22);
+  --cabinet-frame: #6B4223;
+  --cabinet-molding: linear-gradient(180deg, #7E502C 0%, #59351B 100%);
+  --cabinet-back: #E2D2B5;
+  --cabinet-label-bg: #D7C4A3;
+  --wood-plank-top: linear-gradient(180deg, #AA7849 0%, #8D5D33 100%);
+  --wood-plank-front: linear-gradient(180deg, #7A4C28 0%, #613A1D 72%, #482913 100%);
+  --plaque-bg: linear-gradient(135deg, #FAF1DC 0%, #E6D3AE 100%);
+  --plaque-border: #AE803C;
+  --plaque-text: #352315;
+  --plaque-accent: #7A4F1C;
+  --ribbon-bg: #8E2424;
 }
 
 [data-theme="dark"] {
@@ -38,6 +64,19 @@
   --progress-fill: #D4D4D4;
   --pdf-canvas-filter: invert(0.88) hue-rotate(180deg);
   --paper-placeholder-bg: #1F1F1F;
+  --library-wall-bg: #13110F;
+  --library-lamp-glow: rgba(232, 172, 82, 0.14);
+  --cabinet-frame: #3D2517;
+  --cabinet-molding: linear-gradient(180deg, #4D2F1E 0%, #2E1B10 100%);
+  --cabinet-back: #1B1714;
+  --cabinet-label-bg: #161310;
+  --wood-plank-top: linear-gradient(180deg, #684129 0%, #4E2F1D 100%);
+  --wood-plank-front: linear-gradient(180deg, #472B1A 0%, #331E12 72%, #22130B 100%);
+  --plaque-bg: linear-gradient(135deg, #2C241C 0%, #1E1813 100%);
+  --plaque-border: #8F6B36;
+  --plaque-text: #F2E5CE;
+  --plaque-accent: #D8A95E;
+  --ribbon-bg: #B83B3B;
 }
 
 html,
@@ -65,5 +104,67 @@ body {
 .pdf-canvas-wrapper {
   filter: var(--pdf-canvas-filter, none);
   transition: filter 200ms ease;
+}
+
+/* Digital library room ambiance and wooden bookcase textures */
+.library-room {
+  background-color: var(--library-wall-bg);
+  background-image:
+    radial-gradient(ellipse 80% 420px at 50% 0%, var(--library-lamp-glow), transparent 72%);
+}
+
+.cabinet-wainscot {
+  background-color: var(--cabinet-back);
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.03) 22%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 46px,
+      rgba(0, 0, 0, 0.035) 46px,
+      rgba(0, 0, 0, 0.035) 48px
+    );
+}
+
+/* Seamless wall-to-wall 3D wooden shelf plank across each wrapped grid row */
+.bookshelf-plank {
+  position: relative;
+  height: 22px;
+  z-index: 1;
+}
+
+.bookshelf-plank::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  right: -100vw;
+  height: 6px;
+  background: var(--wood-plank-top);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.bookshelf-plank::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -100vw;
+  right: -100vw;
+  height: 16px;
+  background: var(--wood-plank-front);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
+}
+
+.book-3d-volume {
+  box-shadow:
+    3px 0 0 #ebe5d8,
+    4px 0 0 rgba(0, 0, 0, 0.18),
+    6px 10px 18px rgba(0, 0, 0, 0.28);
+}
+
+.bookmark-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
 }
 

@@ -5,7 +5,8 @@
     "author": "Nurwina Sari",
     "coverUrl": "/r2/covers/3726-mdpl.jpg",
     "pdfUrl": "/r2/books/3726-mdpl.pdf",
-    "description": "Kisah perjalanan hati, impian, dan perjuangan berlatar kemegahan puncak Gunung Rinjani di ketinggian 3.726 meter di atas permukaan laut."
+    "description": "Kisah perjalanan hati, impian, dan perjuangan berlatar kemegahan puncak Gunung Rinjani di ketinggian 3.726 meter di atas permukaan laut.",
+    "category": "Petualangan & Jejak Rindu"
   },
   {
     "id": "0-mdpl",
@@ -13,7 +14,8 @@
     "author": "Nurwina Sari",
     "coverUrl": "/r2/covers/0-mdpl.jpg",
     "pdfUrl": "/r2/books/0-mdpl.pdf",
-    "description": "Kelanjutan kisah perjalanan hati, rindu, dan pencarian makna pulang setelah menapaki puncak tertinggi."
+    "description": "Kelanjutan kisah perjalanan hati, rindu, dan pencarian makna pulang setelah menapaki puncak tertinggi.",
+    "category": "Petualangan & Jejak Rindu"
   },
   {
     "id": "perahu-kertas",
@@ -21,7 +23,8 @@
     "author": "Dee Lestari",
     "coverUrl": "/r2/covers/perahu-kertas.jpg",
     "pdfUrl": "/r2/books/perahu-kertas.pdf",
-    "description": "Kisah pertemuan Kugy dan Keenan yang merajut mimpi, seni, dan cinta seperti perahu kertas yang berlayar menemukan muaranya."
+    "description": "Kisah pertemuan Kugy dan Keenan yang merajut mimpi, seni, dan cinta seperti perahu kertas yang berlayar menemukan muaranya.",
+    "category": "Romansa & Drama Kontemporer"
   },
   {
     "id": "aroma-karsa",
@@ -29,7 +32,8 @@
     "author": "Dee Lestari",
     "coverUrl": "/r2/covers/aroma-karsa.jpg",
     "pdfUrl": "/r2/books/aroma-karsa.pdf",
-    "description": "Obsesi pencarian Puspa Karsa mempertemukan Jati Wesi dan Suma dalam petualangan indra penciuman penuh misteri."
+    "description": "Obsesi pencarian Puspa Karsa mempertemukan Jati Wesi dan Suma dalam petualangan indra penciuman penuh misteri.",
+    "category": "Fantasi & Fiksi Spekulatif"
   },
   {
     "id": "bandung-menjelang-pagi",
@@ -37,7 +41,8 @@
     "author": "Brian Khrisna",
     "coverUrl": "/r2/covers/bandung-menjelang-pagi.jpg",
     "pdfUrl": "/r2/books/bandung-menjelang-pagi.pdf",
-    "description": "Potret sudut-sudut malam Kota Bandung yang menyimpan kenangan, kehilangan, dan harapan menjelang terbitnya pagi."
+    "description": "Potret sudut-sudut malam Kota Bandung yang menyimpan kenangan, kehilangan, dan harapan menjelang terbitnya pagi.",
+    "category": "Romansa & Drama Kontemporer"
   },
   {
     "id": "hujan",
@@ -45,7 +50,8 @@
     "author": "Tere Liye",
     "coverUrl": "/r2/covers/hujan.jpg",
     "pdfUrl": "/r2/books/hujan.pdf",
-    "description": "Kisah Lail dan Esok tentang persahabatan, perpisahan, dan keberanian menghadapi ingatan di tengah dunia masa depan."
+    "description": "Kisah Lail dan Esok tentang persahabatan, perpisahan, dan keberanian menghadapi ingatan di tengah dunia masa depan.",
+    "category": "Fantasi & Fiksi Spekulatif"
   },
   {
     "id": "antologi-rasa",
@@ -53,7 +59,8 @@
     "author": "Ika Natassa",
     "coverUrl": "/r2/covers/antologi-rasa.jpg",
     "pdfUrl": "/r2/books/antologi-rasa.pdf",
-    "description": "Kisah persahabatan Keara, Harris, Ruly, dan Denise yang terjebak dalam rumitnya perasaan cinta tak terbalas."
+    "description": "Kisah persahabatan Keara, Harris, Ruly, dan Denise yang terjebak dalam rumitnya perasaan cinta tak terbalas.",
+    "category": "Romansa & Drama Kontemporer"
   },
   {
     "id": "sapiens",
@@ -61,6 +68,7 @@
     "author": "Yuval Noah Harari",
     "coverUrl": "/r2/covers/sapiens.jpg",
     "pdfUrl": "/r2/books/sapiens.pdf",
-    "description": "Penelusuran sejarah umat manusia dari revolusi kognitif, agrikultur, hingga sains yang membentuk peradaban modern."
+    "description": "Penelusuran sejarah umat manusia dari revolusi kognitif, agrikultur, hingga sains yang membentuk peradaban modern.",
+    "category": "Sejarah & Nonfiksi"
   }
 ]
